@@ -29,16 +29,17 @@ saudacao = meu_decorator(saudacao)
 # with arguments
 
 
-def wrapper(*args, **kwargs):
-    result = function(*args, **kwargs)
+def meu_decorator(function):
 
-    return result
+    def wrapper(*args, **kwargs):
+        result = function(*args, **kwargs)
+
+        return result
+
+    return wrapper
 
 
-return wrapper
-
-
-@my_decorator
+@meu_decorator
 def som(a, b):
     return a + b
 
