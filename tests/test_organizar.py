@@ -50,6 +50,32 @@ def test_html_css_js_formam_um_unico_exercicio(raiz):
     assert (destino / "app.js").is_file()
 
 
+def test_projeto_de_aplicacao_com_templates_usa_linguagem_do_codigo(raiz):
+    exercicio = raiz / "entrada" / "flask"
+    escrever(exercicio / "main.py", "from flask import Flask\n")
+    escrever(exercicio / "templates" / "index.html", "<h1>Oi</h1>\n")
+    escrever(exercicio / "static" / "style.css", "h1 { color: red; }\n")
+
+    organizar(raiz / "entrada", raiz)
+
+    destino = raiz / "linguagens" / "python" / "ex001"
+    assert (destino / "main.py").is_file()
+    assert (destino / "templates" / "index.html").is_file()
+    assert not (raiz / "linguagens" / "html-css-js").exists()
+
+
+def test_aplicacao_com_templates_e_duas_linguagens_falha(raiz):
+    exercicio = raiz / "entrada" / "misto"
+    escrever(exercicio / "main.py")
+    escrever(exercicio / "App.java", "class App {}\n")
+    escrever(exercicio / "index.html", "<h1>Oi</h1>\n")
+
+    with pytest.raises(ValueError, match="uma única linguagem"):
+        organizar(raiz / "entrada", raiz)
+
+    assert (exercicio / "main.py").is_file()
+
+
 def test_duas_linguagens_falham_sem_mover_nada(raiz):
     exercicio = raiz / "entrada" / "misto"
     escrever(exercicio / "main.py")

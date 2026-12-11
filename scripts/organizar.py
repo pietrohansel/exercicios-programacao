@@ -35,6 +35,21 @@ EXTENSOES = {
     ".s": "assembly",
 }
 
+# Linguagens de aplicação: podem trazer templates/páginas HTML e CSS próprios
+# (ex.: Flask com templates/, Spring com resources/templates). Nesses casos os
+# arquivos web são recursos do projeto, não uma segunda linguagem.
+LINGUAGENS_DE_APLICACAO = {
+    "python",
+    "java",
+    "php",
+    "ruby",
+    "go",
+    "rust",
+    "kotlin",
+    "swift",
+    "csharp",
+}
+
 # Pastas que nunca contêm código do exercício
 PASTAS_IGNORADAS = {
     "venv",
@@ -87,6 +102,15 @@ def detectar_linguagem(exercicio):
         linguagens.discard("javascript")
         linguagens.discard("typescript")
         linguagens.add("html-css-js")
+
+    # Um projeto de aplicação (Flask, Spring, Laravel...) pode ter templates
+    # HTML/CSS. Aí o exercício é a linguagem de aplicação e os arquivos web
+    # são recursos dele, não uma segunda linguagem.
+    if "html-css-js" in linguagens:
+        aplicacao = linguagens - {"html-css-js"}
+
+        if aplicacao & LINGUAGENS_DE_APLICACAO:
+            linguagens.discard("html-css-js")
 
     if len(linguagens) != 1:
         nomes = sorted(
