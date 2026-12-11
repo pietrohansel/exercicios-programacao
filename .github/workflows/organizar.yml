@@ -61,4 +61,23 @@ jobs:
             git commit -m "chore: organiza novos exercicios"
           fi
 
-          git push
+          # Um push humano pode chegar enquanto a Action roda. Nesse caso o push
+          # e rejeitado (nao ha force-push: a branch main proibe). Reaplicamos o
+          # commit sobre origin/main e tentamos de novo.
+          enviado=0
+          for tentativa in 1 2 3; do
+            if git push; then
+              enviado=1
+              break
+            fi
+
+            echo "Push rejeitado (tentativa $tentativa). Reaplicando sobre origin/main..."
+            git fetch origin main
+            git rebase origin/main
+            sleep $((tentativa * 5))
+          done
+
+          if [ "$enviado" -ne 1 ]; then
+            echo "::error::Nao foi possivel enviar as alteracoes apos 3 tentativas."
+            exit 1
+          fi
