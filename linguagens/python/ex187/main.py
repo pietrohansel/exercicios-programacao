@@ -1,6 +1,7 @@
 import os
 
 from flask import Flask, render_template
+from markupsafe import escape
 
 app = Flask(__name__)
 
@@ -26,12 +27,14 @@ def sobre():
 
 @app.route("/aluno/<nome>")
 def perfil_aluno(nome):
-    return f"<h1>Perfil aluno</h1><p>{nome.capitalize()}</p>"
+    # O nome vem da URL: escape() impede refletir HTML/JS enviado por terceiros.
+    return f"<h1>Perfil aluno</h1><p>{escape(nome.capitalize())}</p>"
 
 
 @app.route("/curso/<int:id_curso>")
 def detalhes_curso(id_curso):
-    return f"<h1>Detalhes do curso: {id_curso}</h1>"
+    # <int:...> ja garante um inteiro; int() deixa isso explicito.
+    return f"<h1>Detalhes do curso: {int(id_curso)}</h1>"
 
 
 if __name__ == "__main__":
