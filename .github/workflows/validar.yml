@@ -71,7 +71,9 @@ jobs:
 
           while IFS= read -r dir; do
             echo "::group::javac $dir"
-            javac -d "$RUNNER_TEMP/classes" "$dir"/*.java
+            # -proc:none impede que annotation processors sejam executados
+            # durante a validação (código de fora rodaria no runner).
+            javac -proc:none -d "$RUNNER_TEMP/classes" "$dir"/*.java
             echo "::endgroup::"
           done < <(find linguagens/java -name '*.java' -printf '%h\n' | sort -u)
 
