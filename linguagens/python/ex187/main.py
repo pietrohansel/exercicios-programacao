@@ -1,3 +1,5 @@
+import os
+
 from flask import Flask, render_template
 
 app = Flask(__name__)
@@ -33,4 +35,6 @@ def detalhes_curso(id_curso):
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    # O modo debug liga o depurador do Werkzeug, que permite executar codigo
+    # pelo navegador. So habilite em ambiente local com FLASK_DEBUG=1.
+    app.run(debug=os.environ.get("FLASK_DEBUG") == "1")
