@@ -18,6 +18,10 @@ O que acontece automaticamente a cada push:
 - o índice `linguagens/README.md` é regerado com a contagem por linguagem;
 - o código é validado (lint, testes, sintaxe e compilação) antes de entrar.
 
+## O problema
+
+Quem estuda programação por cursos, faculdade e prática própria acumula centenas de exercícios pequenos em pastas soltas, com nomes repetidos e sem conseguir lembrar depois onde cada um está. Este repositório resolve isso com um fluxo automatizado: o exercício é jogado em `entrada/`, um script Python identifica a linguagem, numera, move para a pasta correta e regenera o índice; o GitHub Actions valida tudo antes de aceitar o push. É também um laboratório real de Python (`pathlib`, `shutil`, regex), testes com `pytest`, `ruff`, `pre-commit` e CI.
+
 ## Estrutura
 
 | Pasta | Conteúdo |
@@ -94,7 +98,7 @@ git pull
 Python, Java, JavaScript, TypeScript, HTML/CSS/JS, C, C++, C#, PHP, Go, Rust,
 Ruby, Kotlin, Swift, SQL e Assembly.
 
-## Como executar localmente
+## Como rodar
 
 Pré-requisitos, conforme a linguagem do exercício:
 
@@ -131,6 +135,37 @@ ld -o /tmp/main /tmp/main.o
 
 Para HTML/CSS/JS, abra o arquivo `.html` no navegador. Para SQL, execute o
 arquivo com o cliente do seu banco de dados.
+
+## Exemplo de saída
+
+Organizando uma pasta `entrada/` vazia e regenerando o índice:
+
+```text
+$ python3 scripts/organizar.py
+Nenhum exercício novo encontrado.
+
+$ python3 scripts/indice.py
+Índice atualizado: linguagens/README.md
+```
+
+Conteúdo do índice gerado (`linguagens/README.md`):
+
+```markdown
+| Linguagem | Exercícios |
+| --- | --- |
+| [assembly](assembly/) | 1 |
+| [c](c/) | 20 |
+| [html-css-js](html-css-js/) | 12 |
+| [java](java/) | 45 |
+| [javascript](javascript/) | 2 |
+| [python](python/) | 199 |
+| [sql](sql/) | 1 |
+
+**Total:** 280 exercícios.
+```
+
+Ao adicionar um arquivo em `entrada/`, `organizar.py` imprime o destino de cada
+exercício movido e o índice passa a incluir a nova contagem no próximo push.
 
 ## Validação automática
 
@@ -301,6 +336,12 @@ Depois disso:
 Se o hook reclamar de lint, rode `make lint` e `make format`, adicione as
 correções e repita o commit. Para ignorar a validação em uma emergência, use
 `git commit --no-verify` — mas isso pula o `ruff` junto.
+
+## O que falta
+
+- [ ] Ampliar os testes dos scripts (hoje são 11 testes em `tests/`, cobrindo organização e índice).
+- [ ] Validar também HTML/CSS/JS e SQL no CI (hoje a validação automática cobre Python, Java, C e Assembly).
+- [ ] Adicionar descrição/objetivo em cada exercício (hoje o acervo é indexado apenas por linguagem e número).
 
 ## Licença
 
